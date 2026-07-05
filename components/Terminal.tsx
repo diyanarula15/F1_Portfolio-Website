@@ -40,7 +40,7 @@ export const Terminal = () => {
         newHistory.push('INITIATING COMM LINK...', 'EMAIL: naruladiya15@gmail.com', 'PHONE: +91-8287347923', 'STATUS: CONNECTED');
         break;
       case 'resume':
-        newHistory.push('DOWNLOADING ASSET: resume_v2.pdf...', '[SUCCESS] FILE TRANSFERRED.');
+        newHistory.push('RESUME: RESTRICTED ASSET.', 'REQUEST ACCESS VIA COMM LINK:', 'EMAIL: naruladiya15@gmail.com');
         break;
       case 'clear':
         setHistory(['> CONSOLE CLEARED']);

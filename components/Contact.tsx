@@ -29,10 +29,10 @@ export const Contact = () => {
         <div className="space-y-6">
           
           {/* Email Radio Channel */}
-          <div className="bg-black/40 p-4 rounded-lg border border-white/10 flex items-center justify-between group">
-             <div>
+          <div className="bg-black/40 p-4 rounded-lg border border-white/10 flex flex-wrap items-center justify-between gap-3 group">
+             <div className="min-w-0">
                <div className="font-mono text-[10px] text-gray-500 mb-1">FREQUENCY (EMAIL)</div>
-               <div className="font-mono text-lg text-white group-hover:text-cyan-ice transition-colors">naruladiya15@gmail.com</div>
+               <div className="font-mono text-base md:text-lg text-white break-all group-hover:text-cyan-ice transition-colors">naruladiya15@gmail.com</div>
              </div>
              <button 
                onClick={handleCopyEmail}

@@ -57,10 +57,12 @@ export const PitStop = () => {
           >
             {/* Background Image with Overlay */}
             <div className="absolute inset-0 z-0">
-               <img 
-                 src={hobby.image} 
-                 alt={hobby.title} 
-                 className="w-full h-full object-cover opacity-20 group-hover:opacity-40 transition-opacity duration-500 grayscale group-hover:grayscale-0" 
+               <img
+                 src={hobby.image}
+                 alt={hobby.title}
+                 loading="lazy"
+                 decoding="async"
+                 className="w-full h-full object-cover opacity-20 group-hover:opacity-40 transition-opacity duration-500 grayscale group-hover:grayscale-0"
                />
                <div className="absolute inset-0 bg-gradient-to-t from-[#0f0c29] via-[#0f0c29]/70 to-transparent" />
             </div>

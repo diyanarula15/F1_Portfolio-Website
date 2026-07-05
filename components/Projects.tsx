@@ -129,6 +129,10 @@ const projects: Project[] = [
 
 type FilterType = 'all' | 'full-stack' | 'ai-ml' | 'creative';
 
+interface ProjectCardProps {
+  project: Project;
+}
+
 export const Projects = () => {
   const [filter, setFilter] = useState<FilterType>('all');
 
@@ -183,11 +187,14 @@ export const Projects = () => {
   );
 };
 
-const ProjectCard: React.FC<{ project: Project }> = ({ project }) => {
+// forwardRef: AnimatePresence's popLayout mode needs a ref on exiting children
+const ProjectCard = React.forwardRef<HTMLDivElement, ProjectCardProps>(({ project }, ref) => {
   const [isFlipped, setIsFlipped] = useState(false);
+  const hasRepo = project.githubUrl && project.githubUrl !== '#';
 
   return (
     <motion.div
+      ref={ref}
       layout
       initial={{ opacity: 0, scale: 0.9 }}
       animate={{ opacity: 1, scale: 1 }}
@@ -215,7 +222,7 @@ const ProjectCard: React.FC<{ project: Project }> = ({ project }) => {
                     {/* Image Area */}
                     <div className="h-3/5 relative overflow-hidden">
                         <div className="absolute inset-0 bg-gradient-to-t from-[#0f0c29] to-transparent z-10 opacity-90"></div>
-                        <img src={project.image} alt={project.title} className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700" />
+                        <img src={project.image} alt={project.title} loading="lazy" decoding="async" className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700" />
                         
                         {/* Overlay Hint */}
                         <div className="absolute top-2 right-2 z-20 flex gap-1">
@@ -279,15 +286,22 @@ const ProjectCard: React.FC<{ project: Project }> = ({ project }) => {
 
                         {/* Footer Links */}
                          <div className="pt-3 mt-auto border-t border-white/10 flex gap-3">
-                            <a 
-                              href={project.githubUrl} 
-                              target="_blank"
-                              rel="noreferrer"
-                              onClick={(e) => e.stopPropagation()}
-                              className="flex-1 flex items-center justify-center gap-2 bg-white/5 hover:bg-white/10 py-2.5 rounded border border-white/10 hover:border-white/30 transition-all text-[10px] font-mono text-white group"
-                            >
-                                <Github className="w-3 h-3 group-hover:scale-110 transition-transform" /> REPO
-                            </a>
+                            {hasRepo && (
+                              <a
+                                href={project.githubUrl}
+                                target="_blank"
+                                rel="noreferrer"
+                                onClick={(e) => e.stopPropagation()}
+                                className="flex-1 flex items-center justify-center gap-2 bg-white/5 hover:bg-white/10 py-2.5 rounded border border-white/10 hover:border-white/30 transition-all text-[10px] font-mono text-white group"
+                              >
+                                  <Github className="w-3 h-3 group-hover:scale-110 transition-transform" /> REPO
+                              </a>
+                            )}
+                            {!hasRepo && !project.demoUrl && (
+                              <span className="flex-1 flex items-center justify-center gap-2 py-2.5 rounded border border-white/10 text-[10px] font-mono text-gray-500 cursor-default">
+                                  CLASSIFIED // PRIVATE BUILD
+                              </span>
+                            )}
                             {project.demoUrl && (
                               <a 
                                 href={project.demoUrl}
@@ -307,4 +321,6 @@ const ProjectCard: React.FC<{ project: Project }> = ({ project }) => {
       </Tilt>
     </motion.div>
   );
-};
+});
+
+ProjectCard.displayName = 'ProjectCard';

@@ -87,8 +87,8 @@ export const Experience = () => {
                   {/* Actions / Meta */}
                   <div className={`flex items-center gap-4 relative z-10 ${isEven ? 'justify-start' : 'md:justify-end'}`}>
                     
-                    {/* View Docs Button */}
-                    {exp.docsUrl && (
+                    {/* View Docs Button (hidden while there is no real link) */}
+                    {exp.docsUrl && exp.docsUrl !== '#' && (
                         <a href={exp.docsUrl} className="flex items-center gap-2 text-xs font-mono text-white bg-white/5 hover:bg-white/10 border border-white/20 px-3 py-2 rounded transition-colors">
                             <FileText className="w-3 h-3 text-cyan-ice" />
                             DOCS_V1
