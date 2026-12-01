@@ -3,13 +3,17 @@ import React from 'react';
 export interface Project {
   id: number;
   title: string;
-  category: string; // Display string
-  filterCategory: 'full-stack' | 'ai-ml' | 'creative' | 'systems'; // For filtering
+  tagline?: string;
+  award?: string;
+  category: string;
+  filterCategory: 'full-stack' | 'ai-ml' | 'creative' | 'systems';
   description: string;
+  metrics?: string[];
   techStack: string[];
   githubUrl: string;
-  demoUrl?: string; // Optional now
+  demoUrl?: string;
   image: string;
+  featured?: boolean;
 }
 
 export interface ExperienceItem {
@@ -17,13 +21,10 @@ export interface ExperienceItem {
   role: string;
   company: string;
   duration: string;
-  description: string;
+  location?: string;
+  highlights: string[];
+  techStack: string[];
   type: 'education' | 'work' | 'hackathon';
-  docsUrl?: string;
-  poc?: {
-    name: string;
-    title: string;
-  };
 }
 
 export interface Stat {
@@ -36,7 +37,8 @@ export interface Achievement {
   id: number;
   title: string;
   event: string;
-  level: 'gold' | 'silver' | 'bronze';
+  badge: string;
+  level: 'gold' | 'silver' | 'rosso';
   description: string;
   date: string;
 }
@@ -45,8 +47,9 @@ export interface Hobby {
   title: string;
   type: string;
   description: string;
-  gridArea: string; // for bento layout
+  gridArea: string;
   icon: React.ReactNode;
-  color: string;
+  accentBorder: string;
+  accentText: string;
   image: string;
 }

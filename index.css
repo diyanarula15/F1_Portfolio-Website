@@ -3,61 +3,80 @@
 @tailwind utilities;
 
 @layer base {
+  html {
+    background-color: #f2ede4;
+    color: #181614;
+    font-family: "Inter", system-ui, -apple-system, sans-serif;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
   body {
-    background-color: #0f0c29;
-    color: #f1f5f9;
+    background-color: #f2ede4;
+    color: #181614;
     overflow-x: hidden;
+    min-height: 100vh;
+  }
+
+  ::selection {
+    background-color: #b4222c;
+    color: #f2ede4;
   }
 }
 
 @layer utilities {
-  .perspective-1000 {
-    perspective: 1000px;
+  .editorial-link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
   }
-  .preserve-3d {
-    transform-style: preserve-3d;
+
+  .editorial-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -2px;
+    height: 1px;
+    background-color: currentColor;
+    transform: scaleX(0.28);
+    transform-origin: left center;
+    opacity: 0.45;
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
   }
-  .backface-hidden {
-    backface-visibility: hidden;
-    -webkit-backface-visibility: hidden;
-  }
-  .rotate-y-180 {
-    transform: rotateY(180deg);
-  }
-  .glass-panel {
-    background: rgba(13, 10, 30, 0.85);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    border: 1px solid rgba(255, 255, 255, 0.15);
-    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
-  }
-  
-  /* Custom Scrollbar */
-  .custom-scrollbar::-webkit-scrollbar {
-    width: 4px;
-  }
-  .custom-scrollbar::-webkit-scrollbar-track {
-    background: rgba(255,255,255,0.05); 
-  }
-  .custom-scrollbar::-webkit-scrollbar-thumb {
-    background: #302b63; 
-    border-radius: 2px;
-  }
-  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-    background: #ff00cc; 
+
+  .editorial-link:hover::after {
+    transform: scaleX(1);
+    opacity: 1;
   }
 }
 
 ::-webkit-scrollbar {
-  width: 8px;
+  width: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #0f0c29; 
+  background: #e7dfd1;
 }
 ::-webkit-scrollbar-thumb {
-  background: #302b63; 
-  border-radius: 4px;
+  background: #bfb5a7;
+  border-radius: 3px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #ff00cc; 
+  background: #b4222c;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

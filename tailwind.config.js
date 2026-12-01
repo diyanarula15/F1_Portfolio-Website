@@ -9,26 +9,24 @@ export default {
   theme: {
     extend: {
       colors: {
-        'midnight': '#0f0c29',
-        'deep-purple': '#240b36',
-        'neon-pink': '#ff00cc',
-        'cyan-ice': '#00d4ff',
-        'rose-gold': '#b76e79',
-        'silver': '#e2e8f0',
-        'carbon': '#1a1a1a',
-        'gold': '#ffd700',
-        'bronze': '#cd7f32',
+        'bone': '#f2ede4',         // Sunlit Italian travertine plaster
+        'linen': '#e7dfd1',        // Recessed architectural wall reveal & print surface
+        'paper': '#f9f6f0',        // Crisp sunlit highlight surface
+        'ink': '#181614',          // Warm deep espresso-carbon ink & window bezel
+        'ink-secondary': '#4d4640',// Effortless readable warm umber charcoal
+        'ink-muted': '#7e756d',    // Warm travertine stone captions & metadata
+        'rosso': '#b4222c',        // Velvety Scuderia Maranello crimson
+        'rosso-hover': '#941922',  // Deep lacquer hover red
+        'modena': '#a67a29',       // Warm antique Modena brass
+        'sage': '#4d6051',         // Parco di Monza cypress sage
+        'ivory': '#f2ede4',        // Warm travertine ink on dark espresso surfaces
+        'stone': '#a89f95',        // Muted warm slate on dark espresso surfaces
       },
       fontFamily: {
-        'display': ['"Racing Sans One"', 'sans-serif'],
-        'mono': ['"JetBrains Mono"', 'monospace'],
+        'serif': ['"Instrument Serif"', 'Georgia', 'serif'],
+        'sans': ['"Inter"', 'system-ui', '-apple-system', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
       },
-      backgroundImage: {
-        'carbon-fiber': "radial-gradient(black 15%, transparent 16%), radial-gradient(black 15%, transparent 16%)",
-      },
-      animation: {
-        'spin-slow': 'spin 8s linear infinite',
-      }
     }
   },
   plugins: [],

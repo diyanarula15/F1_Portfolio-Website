@@ -1,89 +1,157 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
-import { Send, Linkedin, Github, Copy, Check } from 'lucide-react';
+import { ArrowUpRight, Check, Copy } from 'lucide-react';
 
-export const Contact = () => {
+const easeOutExpo: [number, number, number, number] = [0.22, 1, 0.36, 1];
+
+export const Contact: React.FC = () => {
   const [copied, setCopied] = useState(false);
+  const [istTime, setIstTime] = useState('');
 
-  const handleCopyEmail = () => {
+  useEffect(() => {
+    const updateClock = () => {
+      try {
+        const formatted = new Intl.DateTimeFormat('en-IN', {
+          timeZone: 'Asia/Kolkata',
+          hour: '2-digit',
+          minute: '2-digit',
+          hour12: false,
+        }).format(new Date());
+        setIstTime(`${formatted} IST`);
+      } catch {
+        setIstTime('IST');
+      }
+    };
+    updateClock();
+    const id = setInterval(updateClock, 15000);
+    return () => clearInterval(id);
+  }, []);
+
+  const handleCopy = () => {
     navigator.clipboard.writeText('naruladiya15@gmail.com');
     setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+    setTimeout(() => setCopied(false), 2200);
   };
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-      {/* Pit Wall Dashboard */}
-      <motion.div 
-        initial={{ opacity: 0, x: -30 }}
-        whileInView={{ opacity: 1, x: 0 }}
-        className="bg-[#0f0c29]/80 backdrop-blur-xl border border-white/10 rounded-2xl p-8 relative overflow-hidden"
-      >
-        <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-neon-pink via-cyan-ice to-neon-pink"></div>
-        
-        <h3 className="font-display text-3xl mb-8 flex items-center gap-3">
-          <div className="w-3 h-3 bg-red-500 rounded-full animate-pulse shadow-[0_0_10px_red]"></div>
-          PIT WALL COMMS
-        </h3>
-
-        <div className="space-y-6">
-          
-          {/* Email Radio Channel */}
-          <div className="bg-black/40 p-4 rounded-lg border border-white/10 flex flex-wrap items-center justify-between gap-3 group">
-             <div className="min-w-0">
-               <div className="font-mono text-[10px] text-gray-500 mb-1">FREQUENCY (EMAIL)</div>
-               <div className="font-mono text-base md:text-lg text-white break-all group-hover:text-cyan-ice transition-colors">naruladiya15@gmail.com</div>
-             </div>
-             <button 
-               onClick={handleCopyEmail}
-               className="h-10 px-4 bg-white/5 border border-white/20 hover:bg-neon-pink/20 hover:border-neon-pink hover:text-neon-pink rounded flex items-center gap-2 transition-all font-mono text-xs"
-             >
-               {copied ? <><Check className="w-4 h-4" /> COPIED</> : <><Copy className="w-4 h-4" /> RADIO CHECK</>}
-             </button>
+    <footer
+      id="contact"
+      className="relative z-10 w-full bg-ink text-ivory mt-16"
+    >
+      <div className="max-w-[1360px] mx-auto px-6 sm:px-10 lg:px-14 pt-24 pb-12 lg:pt-32 lg:pb-16">
+        {/* Top Row: Index + Live Status */}
+        <div className="flex flex-wrap items-center justify-between gap-4 pb-10 border-b border-ivory/15 text-[13px]">
+          <div className="flex items-center gap-3">
+            <span className="font-mono text-rosso">06</span>
+            <span className="uppercase tracking-[0.16em] text-stone text-[12px]">
+              Pit Wall · Contact
+            </span>
           </div>
-
-          {/* Phone */}
-          <div className="bg-black/40 p-4 rounded-lg border border-white/10">
-             <div className="font-mono text-[10px] text-gray-500 mb-1">SECURE_LINE (PHONE)</div>
-             <div className="font-mono text-lg text-white">+91 82873 47923</div>
-          </div>
-
-          {/* Location */}
-          <div className="bg-black/40 p-4 rounded-lg border border-white/10 flex items-center justify-between">
-             <div>
-               <div className="font-mono text-[10px] text-gray-500 mb-1">CURRENT_LOC</div>
-               <div className="font-mono text-lg text-white">NEW DELHI, INDIA</div>
-             </div>
-             <div className="w-2 h-2 rounded-full bg-green-500 animate-pulse"></div>
+          <div className="flex items-center gap-2.5 font-mono text-[12px] text-stone">
+            <span className="w-1.5 h-1.5 rounded-full bg-rosso" />
+            <span>New Delhi, India</span>
+            {istTime && (
+              <>
+                <span aria-hidden="true" className="text-ivory/25">
+                  ·
+                </span>
+                <span className="tabular-nums">{istTime}</span>
+              </>
+            )}
           </div>
         </div>
 
-        {/* Social Buttons */}
-        <div className="grid grid-cols-2 gap-4 mt-8">
-          <a href="https://www.linkedin.com/in/diya-narula-54087b2a5/" target="_blank" rel="noreferrer" className="flex items-center justify-center gap-2 py-4 rounded bg-[#0077b5]/10 border border-[#0077b5]/30 hover:bg-[#0077b5]/20 hover:border-[#0077b5] text-[#0077b5] transition-all font-display tracking-widest hover:scale-[1.02]">
-            <Linkedin className="w-5 h-5" /> LINKEDIN
-          </a>
-          <a href="https://github.com/diyanarula15" target="_blank" rel="noreferrer" className="flex items-center justify-center gap-2 py-4 rounded bg-[#333]/30 border border-white/10 hover:border-white hover:bg-white/10 text-white transition-all font-display tracking-widest hover:scale-[1.02]">
-            <Github className="w-5 h-5" /> GITHUB
-          </a>
-        </div>
-      </motion.div>
+        {/* Monumental Editorial Closing Statement */}
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.25 }}
+          transition={{ duration: 0.8, ease: easeOutExpo }}
+          className="py-16 lg:py-24 grid grid-cols-1 lg:grid-cols-12 gap-12 items-end"
+        >
+          <div className="lg:col-span-8">
+            <h2 className="font-serif text-[3.1rem] sm:text-[4.6rem] lg:text-[5.8rem] leading-[0.95] tracking-[-0.02em] text-ivory">
+              Let&apos;s build something{' '}
+              <span className="italic text-[#e0525d]">worth remembering.</span>
+            </h2>
+            <p className="mt-6 text-[17px] sm:text-[19px] leading-[1.6] text-stone max-w-xl">
+              Open to software engineering, applied AI research, and design-engineering roles &amp;
+              collaborations. Always happy to talk systems, craft, or Ferrari race strategy.
+            </p>
+          </div>
 
-      {/* Decorative Map / Graphic */}
-      <motion.div 
-        initial={{ opacity: 0, x: 30 }}
-        whileInView={{ opacity: 1, x: 0 }}
-        className="hidden lg:flex flex-col items-center justify-center relative min-h-[400px]"
-      >
-        <div className="absolute inset-0 bg-gradient-to-br from-neon-pink/10 to-cyan-ice/10 rounded-full blur-3xl"></div>
-        <div className="relative z-10 border border-white/10 bg-black/50 backdrop-blur-md p-8 rounded-full w-64 h-64 flex items-center justify-center animate-spin-slow">
-           <div className="border border-dashed border-white/20 rounded-full w-48 h-48"></div>
+          {/* Direct Email & Copy */}
+          <div className="lg:col-span-4 flex flex-col items-start lg:items-end gap-4">
+            <a
+              href="mailto:naruladiya15@gmail.com"
+              className="editorial-link font-serif text-2xl sm:text-3xl text-ivory hover:text-[#e0525d] transition-colors break-all"
+            >
+              naruladiya15@gmail.com
+            </a>
+
+            <div className="flex items-center gap-4">
+              <button
+                type="button"
+                onClick={handleCopy}
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-ivory/20 hover:border-ivory/50 text-[13px] text-ivory/90 transition-colors cursor-pointer"
+              >
+                {copied ? (
+                  <>
+                    <Check className="w-3.5 h-3.5 text-emerald-400" />
+                    <span>Email copied</span>
+                  </>
+                ) : (
+                  <>
+                    <Copy className="w-3.5 h-3.5" />
+                    <span>Radio check · Copy</span>
+                  </>
+                )}
+              </button>
+
+              <a
+                href="tel:+918287347923"
+                className="font-mono text-[13px] text-stone hover:text-ivory transition-colors"
+              >
+                +91 82873 47923
+              </a>
+            </div>
+          </div>
+        </motion.div>
+
+        {/* Bottom Hairline Links & Colophon */}
+        <div className="pt-8 border-t border-ivory/15 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 text-[13px]">
+          <div className="flex flex-wrap items-center gap-7">
+            <a
+              href="https://github.com/diyanarula15"
+              target="_blank"
+              rel="noreferrer"
+              className="editorial-link text-ivory/90 hover:text-ivory transition-colors"
+            >
+              GitHub <ArrowUpRight className="w-3.5 h-3.5" />
+            </a>
+            <a
+              href="https://www.linkedin.com/in/diya-narula-54087b2a5/"
+              target="_blank"
+              rel="noreferrer"
+              className="editorial-link text-ivory/90 hover:text-ivory transition-colors"
+            >
+              LinkedIn <ArrowUpRight className="w-3.5 h-3.5" />
+            </a>
+            <a
+              href="https://codeforces.com/profile/Diya_N15"
+              target="_blank"
+              rel="noreferrer"
+              className="editorial-link text-ivory/90 hover:text-ivory transition-colors"
+            >
+              Codeforces (Diya_N15) <ArrowUpRight className="w-3.5 h-3.5" />
+            </a>
+          </div>
+
+          <div className="font-mono text-[12px] text-stone">
+            © {new Date().getFullYear()} Diya Narula · Forza Ferrari · New Delhi
+          </div>
         </div>
-        <div className="absolute z-20 text-center">
-           <h4 className="font-display text-4xl text-white mb-2">THANK YOU</h4>
-           <p className="font-mono text-cyan-ice text-sm">FOR VISITING THE PADDOCK</p>
-        </div>
-      </motion.div>
-    </div>
+      </div>
+    </footer>
   );
 };

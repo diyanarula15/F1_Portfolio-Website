@@ -1,126 +1,129 @@
-import React from 'react';
-import { motion } from 'framer-motion';
-import { ExperienceItem } from '../types';
-import { User, FileText, Radio, MapPin } from 'lucide-react';
+import React, { useRef } from 'react';
+import { motion, useScroll, useSpring } from 'framer-motion';
+import { SectionHeader } from './SectionHeader';
 
-const experiences: ExperienceItem[] = [
+const roles = [
   {
-    id: 1,
-    role: 'Research Engineer Intern',
-    company: 'IIIT Delhi',
-    duration: 'May 2025 – Present',
-    description: 'Engineered real-time rendering pipelines (60 FPS) using TouchDesigner & Stable Diffusion. Built OSC controllers for live audio-reactive visuals used in production environments.',
-    type: 'work',
-    docsUrl: '#',
-    poc: {
-      name: 'Dr. Aman Parnami',
-      title: 'Professor, Weave Lab'
-    }
+    stint: 'STINT 01',
+    company: 'Hitachi',
+    role: 'Multimodal AI Research Intern',
+    period: 'May 2026 – Oct 2026',
+    context: 'NeurIPS Submission Track',
+    points: [
+      'Co-authored research being submitted to NeurIPS introducing an AI workflow automation framework that learns operating procedures directly from multimodal activity streams.',
+      'Modeled execution steps as Markov Decision Processes (MDPs) in PyTorch, outperforming standard topological sorting baselines on workflow prediction.',
+      'Built and benchmarked reproducible data pipelines across IMPACT and VirtualHome datasets, improving preprocessing throughput and lowering execution latency.',
+    ],
+    stack: ['Python', 'PyTorch', 'Markov Decision Processes', 'Data Pipelines', 'Benchmarking'],
   },
   {
-    id: 2,
-    role: 'SDE Intern',
-    company: 'CRIS (Ministry of Railways)',
-    duration: 'Dec 2023 – Jan 2024',
-    description: 'Built a Django project management platform for 1100+ active users. Optimized PostgreSQL schemas for high-scale queries, reducing report generation time by 40%.',
-    type: 'work',
-    docsUrl: '#',
-    poc: {
-      name: 'Mr. R.K. Singh',
-      title: 'Lead Engineer'
-    }
-  }
+    stint: 'STINT 02',
+    company: 'Centre for Railway Information Systems',
+    shortName: 'CRIS · Ministry of Railways',
+    role: 'Software Engineer Intern',
+    period: 'Dec 2023 – Jan 2024',
+    context: 'Production Enterprise Systems',
+    points: [
+      'Engineered and deployed a production full-stack Django enterprise performance-tracking platform serving 1,100+ active users across railway operations.',
+      'Designed and optimized PostgreSQL (RDBMS) schemas and queries, built unit test suites, and enforced strict Role-Based Access Control (RBAC) across REST APIs.',
+      'Collaborated in peer code reviews, debugging, and cross-functional architecture discussions to raise release reliability.',
+    ],
+    stack: ['Python', 'Django', 'PostgreSQL', 'REST APIs', 'RBAC', 'Unit Testing'],
+  },
 ];
 
-export const Experience = () => {
+const easeOutExpo: [number, number, number, number] = [0.22, 1, 0.36, 1];
+
+export const Experience: React.FC = () => {
+  const listRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: listRef,
+    offset: ['start 75%', 'end 65%'],
+  });
+  const racingLine = useSpring(scrollYProgress, {
+    stiffness: 120,
+    damping: 26,
+    restDelta: 0.001,
+  });
+
   return (
-    <div className="relative w-full max-w-4xl mx-auto pl-4 md:pl-0">
-      {/* Central "Track" Line */}
-      <div className="absolute left-[28px] md:left-1/2 top-0 bottom-0 w-2 bg-[#1a1a1a] border-x border-white/10 -translate-x-1/2 md:translate-x-0 rounded-full"></div>
-      <div className="absolute left-[28px] md:left-1/2 top-0 bottom-0 w-[1px] bg-dashed bg-white/20 -translate-x-1/2 md:translate-x-0"></div>
-      
-      <div className="space-y-24 py-10">
-        {experiences.map((exp, index) => {
-          const isEven = index % 2 === 0;
-          return (
-            <div key={exp.id} className={`flex flex-col md:flex-row items-start ${isEven ? 'md:flex-row-reverse' : ''} gap-8 relative group`}>
-              
-              {/* Timeline Node (Pit Stop) */}
-              <div className="absolute left-[28px] md:left-1/2 -translate-x-1/2 w-8 h-8 bg-[#0f0c29] border-2 border-neon-pink rounded-full z-20 shadow-[0_0_15px_rgba(255,0,204,0.6)] mt-6 flex items-center justify-center">
-                <div className="w-2 h-2 bg-white rounded-full"></div>
+    <section
+      id="experience"
+      className="relative max-w-[1360px] mx-auto px-6 sm:px-10 lg:px-14 py-20 lg:py-28"
+    >
+      <SectionHeader
+        index="02"
+        label="Track Record · Experience"
+        title="Research labs to"
+        italicWord="national infrastructure."
+      />
+
+      <div ref={listRef} className="relative pl-6 sm:pl-8 border-t border-b border-ink/12">
+        {/* Scroll-Drawn Thin Rosso Racing Line Rail */}
+        <div
+          aria-hidden="true"
+          className="absolute left-0 top-0 bottom-0 w-[1.5px] bg-ink/10"
+        />
+        <motion.div
+          aria-hidden="true"
+          style={{ scaleY: racingLine, transformOrigin: '50% 0%' }}
+          className="absolute left-0 top-0 bottom-0 w-[2px] bg-rosso"
+        />
+
+        <div className="divide-y divide-ink/12">
+          {roles.map((item) => (
+            <motion.article
+              key={item.company}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.75, ease: easeOutExpo }}
+              className="py-12 lg:py-16 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 relative"
+            >
+              {/* Left Third: Organization & Timeline */}
+              <div className="lg:col-span-4 space-y-2">
+                <div className="flex items-center gap-3 font-mono text-[12px]">
+                  <span className="text-rosso font-medium">{item.stint}</span>
+                  <span className="text-ink/20">/</span>
+                  <span className="text-ink-muted">{item.period}</span>
+                </div>
+                <h3 className="font-serif text-3xl sm:text-4xl leading-tight text-ink">
+                  {item.company}
+                </h3>
+                <p className="text-[13px] text-ink-muted">
+                  {item.shortName ? `${item.shortName} · ` : ''}
+                  {item.context}
+                </p>
               </div>
 
-              {/* Connecting Line */}
-              <div className={`hidden md:block absolute top-[36px] h-[1px] bg-neon-pink/50 w-12 ${isEven ? 'right-1/2' : 'left-1/2'}`}></div>
+              {/* Right Two-Thirds: Role & Concrete Impact */}
+              <div className="lg:col-span-8">
+                <h4 className="text-xl sm:text-[22px] font-medium tracking-[-0.015em] text-ink mb-5">
+                  {item.role}
+                </h4>
 
-              {/* Content Card */}
-              <motion.div 
-                initial={{ opacity: 0, x: isEven ? 50 : -50 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: 0.1 }}
-                className={`ml-16 md:ml-0 md:w-[calc(50%-60px)] ${isEven ? 'text-left' : 'md:text-right'} relative`}
-              >
-                {/* FIA Steward / Avatar - Positioned absolutely based on side */}
-                <div className={`hidden md:flex absolute -top-8 ${isEven ? '-left-12' : '-right-12'} flex-col items-center opacity-80 group-hover:opacity-100 transition-opacity`}>
-                   <div className="w-10 h-10 rounded-full border border-rose-gold bg-rose-gold/10 flex items-center justify-center text-rose-gold shadow-[0_0_10px_rgba(183,110,121,0.2)]">
-                      <User className="w-5 h-5" />
-                   </div>
-                   <span className="text-[9px] font-mono text-rose-gold mt-1 bg-black/50 px-1 rounded">STEWARD</span>
+                <ul className="space-y-4 text-[16px] sm:text-[17px] leading-[1.68] text-ink-secondary">
+                  {item.points.map((pt, i) => (
+                    <li key={i} className="flex items-start gap-4">
+                      <span
+                        aria-hidden="true"
+                        className="text-rosso font-mono text-sm mt-1 select-none"
+                      >
+                        —
+                      </span>
+                      <span>{pt}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                <div className="mt-7 pt-5 border-t border-ink/10 font-mono text-[12px] text-ink-muted">
+                  {item.stack.join(' · ')}
                 </div>
-
-                <div className="glass-panel p-6 rounded-xl border border-white/10 hover:border-neon-pink/50 transition-all duration-300 relative overflow-hidden">
-                  
-                  {/* Card Header */}
-                  <div className={`flex flex-col ${isEven ? 'items-start' : 'md:items-end'} mb-4 relative z-10`}>
-                    <span className="font-mono text-[10px] text-cyan-ice px-2 py-0.5 rounded border border-cyan-ice/30 bg-cyan-ice/10 mb-2 inline-flex items-center gap-1">
-                        <MapPin className="w-3 h-3" /> {exp.duration}
-                    </span>
-                    <h3 className="font-display text-2xl font-bold text-white leading-tight group-hover:text-neon-pink transition-colors">{exp.role}</h3>
-                    <h4 className="text-silver font-mono text-sm tracking-wide mt-1">@ {exp.company}</h4>
-                  </div>
-
-                  <p className="text-gray-300 text-sm leading-relaxed font-light mb-6 relative z-10">
-                    {exp.description}
-                  </p>
-
-                  {/* Actions / Meta */}
-                  <div className={`flex items-center gap-4 relative z-10 ${isEven ? 'justify-start' : 'md:justify-end'}`}>
-                    
-                    {/* View Docs Button (hidden while there is no real link) */}
-                    {exp.docsUrl && exp.docsUrl !== '#' && (
-                        <a href={exp.docsUrl} className="flex items-center gap-2 text-xs font-mono text-white bg-white/5 hover:bg-white/10 border border-white/20 px-3 py-2 rounded transition-colors">
-                            <FileText className="w-3 h-3 text-cyan-ice" />
-                            DOCS_V1
-                        </a>
-                    )}
-
-                    {/* POC Hover Reveal */}
-                    {exp.poc && (
-                        <div className="relative group/poc cursor-help">
-                            <div className="flex items-center gap-2 text-xs font-mono text-rose-gold border border-rose-gold/20 px-3 py-2 rounded bg-rose-gold/5 group-hover/poc:bg-rose-gold/20 transition-colors">
-                                <Radio className="w-3 h-3 animate-pulse" />
-                                POC_LINK
-                            </div>
-                            {/* Hover Tooltip */}
-                            <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-48 bg-[#0f0c29] border border-rose-gold text-white text-xs p-2 rounded shadow-xl opacity-0 group-hover/poc:opacity-100 pointer-events-none transition-opacity z-50 text-center">
-                                <div className="font-bold text-rose-gold">{exp.poc.name}</div>
-                                <div className="text-[10px] text-gray-400">{exp.poc.title}</div>
-                            </div>
-                        </div>
-                    )}
-                  </div>
-                  
-                  {/* Background Accents */}
-                  <div className="absolute top-0 right-0 p-3 opacity-5">
-                     <User className="w-24 h-24" />
-                  </div>
-                </div>
-              </motion.div>
-            </div>
-          );
-        })}
+              </div>
+            </motion.article>
+          ))}
+        </div>
       </div>
-    </div>
+    </section>
   );
 };

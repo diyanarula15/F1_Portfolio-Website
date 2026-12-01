@@ -1,99 +1,123 @@
-import React, { useState, useEffect } from 'react';
-import { motion } from 'framer-motion';
+import React, { useEffect, useState } from 'react';
+import { motion, useScroll, useSpring } from 'framer-motion';
+import { ArrowUpRight } from 'lucide-react';
 import { scrollToSection } from '../utils/scroll';
 
-const navItems = [
-  { id: 'about', label: 'About' },
-  { id: 'projects', label: 'Garage' },
+const navLinks = [
+  { id: 'work', label: 'Starting Grid' },
   { id: 'experience', label: 'Track Record' },
+  { id: 'recognition', label: 'Podiums' },
+  { id: 'about', label: 'Chassis' },
   { id: 'contact', label: 'Pit Wall' },
 ];
 
-export const Navbar = () => {
-  const [activeSection, setActiveSection] = useState('hero');
+const sectorLabels: Record<string, string> = {
+  hero: 'S0 · GRID',
+  work: 'S1 · STARTING GRID',
+  experience: 'S2 · TRACK RECORD',
+  recognition: 'S3 · PODIUMS',
+  about: 'S4 · CHASSIS',
+  beyond: 'S5 · MONZA',
+  contact: 'S6 · PIT WALL',
+};
+
+export const Navbar: React.FC = () => {
+  const [active, setActive] = useState('hero');
+  const [rawSection, setRawSection] = useState('hero');
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, {
+    stiffness: 180,
+    damping: 32,
+    restDelta: 0.001,
+  });
 
   useEffect(() => {
-    // A section is "active" while it crosses the middle band of the viewport.
-    // (A visibility-ratio threshold breaks on sections taller than the screen.)
+    const ids = ['hero', 'work', 'experience', 'recognition', 'about', 'beyond', 'contact'];
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            setActiveSection(entry.target.id);
+            setRawSection(entry.target.id);
+            setActive(entry.target.id === 'beyond' ? 'about' : entry.target.id);
           }
         });
       },
-      { rootMargin: '-45% 0px -45% 0px', threshold: 0 }
+      { rootMargin: '-35% 0px -55% 0px', threshold: 0 }
     );
 
-    // Sections mount inside the Canvas's HTML portal after the Navbar does,
-    // so retry until they exist.
-    let cancelled = false;
-    let timer: ReturnType<typeof setTimeout>;
-    const tryObserve = () => {
-      if (cancelled) return;
-      const elements = navItems.map((item) => document.getElementById(item.id));
-      if (elements.every(Boolean)) {
-        elements.forEach((el) => observer.observe(el!));
-      } else {
-        timer = setTimeout(tryObserve, 300);
-      }
-    };
-    tryObserve();
+    ids.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    });
 
-    return () => {
-      cancelled = true;
-      clearTimeout(timer);
-      observer.disconnect();
-    };
+    return () => observer.disconnect();
   }, []);
 
-  const handleScrollTo = (id: string) => {
-    scrollToSection(id);
-  };
-
   return (
-    <motion.div 
-      initial={{ y: -100, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.8, delay: 0.5 }}
-      className="fixed top-6 left-0 right-0 z-50 flex justify-center px-4"
-    >
-      <div className="bg-[#0f0c29]/60 backdrop-blur-xl border border-white/10 rounded-full px-3 md:px-6 py-2 md:py-3 flex items-center gap-3 md:gap-6 shadow-[0_8px_32px_rgba(0,0,0,0.5)]">
-        
-        {/* Logo / Home */}
+    <header className="sticky top-0 z-50 w-full bg-bone border-b border-ink/10">
+      <div className="max-w-[1360px] mx-auto px-6 sm:px-10 lg:px-14 h-16 flex items-center justify-between gap-6">
+        {/* Bespoke Editorial Wordmark + Subtle No. 15 Monogram */}
         <button
-           onClick={() => scrollToSection('hero')}
-           className="w-8 h-8 bg-neon-pink rounded-full flex items-center justify-center font-display font-bold text-black text-sm italic shadow-[0_0_10px_#ff00cc] hover:scale-110 transition-transform"
+          type="button"
+          onClick={() => scrollToSection('hero')}
+          className="inline-flex items-baseline gap-2.5 text-left group cursor-pointer"
         >
-          D
+          <span className="w-2 h-2 rounded-full bg-rosso self-center transition-transform duration-300 group-hover:scale-125" />
+          <span className="font-sans text-[15px] font-medium tracking-[-0.02em] text-ink">
+            Diya Narula
+          </span>
+          <span className="font-mono text-[10px] text-rosso font-medium tracking-[0.08em]">
+            NO.15
+          </span>
         </button>
 
-        <div className="h-6 w-[1px] bg-white/10"></div>
-
-        {/* Links */}
-        <div className="flex items-center gap-1 md:gap-2">
-          {navItems.map((item) => {
-            const isActive = activeSection === item.id;
+        {/* Inline Editorial Navigation */}
+        <nav aria-label="Primary" className="hidden md:flex items-center gap-7 lg:gap-8">
+          {navLinks.map((item) => {
+            const isActive = active === item.id;
             return (
               <button
                 key={item.id}
-                onClick={() => handleScrollTo(item.id)}
-                className={`relative px-2.5 md:px-4 py-1.5 rounded-full text-[10px] md:text-xs font-mono tracking-wider whitespace-nowrap transition-all duration-300 ${
-                  isActive 
-                    ? 'text-white bg-white/10 shadow-[0_0_15px_rgba(255,0,204,0.3)] border border-neon-pink/50' 
-                    : 'text-gray-400 hover:text-white hover:bg-white/5'
+                type="button"
+                onClick={() => scrollToSection(item.id)}
+                className={`relative py-1 text-[13px] tracking-[-0.01em] transition-colors cursor-pointer ${
+                  isActive ? 'text-ink font-medium' : 'text-ink-muted hover:text-ink'
                 }`}
               >
-                {item.label.toUpperCase()}
+                {item.label}
                 {isActive && (
-                  <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-neon-pink shadow-[0_0_5px_#ff00cc]"></span>
+                  <motion.span
+                    layoutId="navActiveUnderline"
+                    transition={{ type: 'spring', stiffness: 360, damping: 32 }}
+                    className="absolute left-0 right-0 -bottom-[21px] h-[2px] bg-rosso"
+                  />
                 )}
               </button>
             );
           })}
+        </nav>
+
+        {/* Quiet Live Sector Indicator + Direct Email */}
+        <div className="flex items-center gap-5">
+          <span className="hidden xl:inline-block font-mono text-[11px] tracking-[0.12em] text-ink-muted">
+            {sectorLabels[rawSection] || 'S0 · GRID'}
+          </span>
+          <a
+            href="mailto:naruladiya15@gmail.com"
+            className="editorial-link text-[13px] font-medium text-ink hover:text-rosso transition-colors"
+          >
+            <span>Email</span>
+            <ArrowUpRight className="w-3.5 h-3.5" />
+          </a>
         </div>
       </div>
-    </motion.div>
+
+      {/* Whisper-Thin Rosso Reading Progress Hairline */}
+      <motion.div
+        aria-hidden="true"
+        style={{ scaleX, transformOrigin: '0% 50%' }}
+        className="absolute bottom-[-1px] left-0 right-0 h-[1.5px] bg-rosso pointer-events-none"
+      />
+    </header>
   );
 };
