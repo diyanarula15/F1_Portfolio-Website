@@ -5,10 +5,9 @@ import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { Work } from './components/Work';
 import { Experience } from './components/Experience';
-import { Recognition } from './components/Recognition';
-import { AboutSection } from './components/AboutSection';
-import { BeyondScreen } from './components/BeyondScreen';
+import { DeskSection } from './components/DeskSection';
 import { Contact } from './components/Contact';
+import { Dock } from './components/Dock';
 
 export default function App() {
   return (
@@ -32,12 +31,11 @@ export default function App() {
           <Hero />
           <Work />
           <Experience />
-          <Recognition />
-          <AboutSection />
-          <BeyondScreen />
+          <DeskSection />
         </main>
 
         <Contact />
+        <Dock />
       </div>
     </MotionConfig>
   );

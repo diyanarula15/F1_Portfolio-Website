@@ -4,7 +4,7 @@ type SeasonSelection = 'auto' | 'morning' | 'autumn' | 'winter';
 type ActiveSeason = 'morning' | 'autumn' | 'winter';
 type CodeSection = ActiveSeason | 'flyby';
 
-// Fine-grain woven ASCII matrix (zero chunkiness — crisp gallery mosaic)
+// Fine-grain woven ASCII matrix (zero chunkiness, crisp gallery mosaic)
 const COLS = 96;
 const ROWS = 54;
 const CELL_COUNT = COLS * ROWS;
@@ -30,25 +30,25 @@ interface CodeLine {
 
 const PYTHON_LINES: CodeLine[] = [
   // Morning (lines 0..4)
-  { num: 84, text: '# monza · morning — sunlit pines & volumetric rays', kind: 'comment', section: 'morning' },
+  { num: 84, text: '# monza · morning - sunlit pines & volumetric rays', kind: 'comment', section: 'morning' },
   { num: 85, text: 'def atmosphere(t, season):', kind: 'def', section: 'morning' },
   { num: 86, text: '    sky  = blend(MORNING_SKY, AUTUMN_SKY, smooth(season))', kind: 'code', section: 'morning' },
   { num: 87, text: '    rays = sunbeams(XX, YY, angle=0.56, t=t) * 0.38', kind: 'code', section: 'morning' },
   { num: 88, text: '    return clip(sky + rays * TRAVERTINE_GLOW, 0, 255)', kind: 'code', section: 'morning' },
   // Autumn (lines 5..9)
-  { num: 122, text: '# monza · autumn — copper canopy & drifting leaves', kind: 'comment', section: 'autumn' },
+  { num: 122, text: '# monza · autumn - copper canopy & drifting leaves', kind: 'comment', section: 'autumn' },
   { num: 123, text: 'def autumn_foliage(self, img, t):', kind: 'def', section: 'autumn' },
   { num: 124, text: '    sway = 0.65 * sin(t * 1.4 + XX * 0.18)', kind: 'code', section: 'autumn' },
   { num: 125, text: '    img[self.canopy] = blend(COPPER, AMBER, self.noise)', kind: 'code', section: 'autumn' },
   { num: 126, text: '    self.drift_leaves(wind=sway, downforce=self.wake)', kind: 'code', section: 'autumn' },
   // Winter (lines 10..14)
-  { num: 164, text: '# fiorano · winter — frost mist & falling snow', kind: 'comment', section: 'winter' },
+  { num: 164, text: '# fiorano · winter - frost mist & falling snow', kind: 'comment', section: 'winter' },
   { num: 165, text: 'def snowfall(self, img, t):', kind: 'def', section: 'winter' },
   { num: 166, text: '    mist  = smooth((YY - 0.25) / 0.50) * FROST_HAZE', kind: 'code', section: 'winter' },
   { num: 167, text: '    flake = drift_snow(t, wind=-0.28, count=72)', kind: 'code', section: 'winter' },
   { num: 168, text: '    return blend(img, mist, 0.22) + flake', kind: 'code', section: 'winter' },
   // Flyby (lines 15..19)
-  { num: 204, text: '# scuderia sf-26 — high-speed pit-wall flyby pass', kind: 'comment', section: 'flyby' },
+  { num: 204, text: '# scuderia sf-26 - high-speed pit-wall flyby pass', kind: 'comment', section: 'flyby' },
   { num: 205, text: 'def sf26_flyby(self, img, u):', kind: 'def', section: 'flyby' },
   { num: 206, text: '    x = lerp(W + 6, -CAR_W, u + 0.085 * sin(2 * pi * u))', kind: 'code', section: 'flyby' },
   { num: 207, text: '    self.composite_car(img, x, wheel_rpm=18400)', kind: 'code', section: 'flyby' },
@@ -996,7 +996,7 @@ export const MonzaAsciiStage: React.FC = () => {
       const cellW = canvasW / COLS;
       const cellH = canvasH / ROWS;
 
-      // Bright painterly cell fill (warm, luminous daylight — zero dark black-hole contrast!)
+      // Bright painterly cell fill (warm, luminous daylight, zero dark black-hole contrast)
       if (glowCtx && glowImg) {
         const gd = glowImg.data;
         for (let i = 0; i < CELL_COUNT; i++) {

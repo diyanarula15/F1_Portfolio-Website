@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="16" fill="#181614"/>
+  <!-- Sculpted D curve + sweeping diagonal racing-line N -->
+  <path d="M13 18H23.5C31.2 18 35.5 23.2 35.5 32C35.5 40.8 31.2 46 23.5 46H13V18Z" stroke="#F2EDE4" stroke-width="4.5" stroke-linejoin="round"/>
+  <path d="M35.5 46V19.5L51 44.5V18" stroke="#F2EDE4" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Playful Rosso Maranello apex dot -->
+  <circle cx="51" cy="18" r="4.2" fill="#B4222C"/>
+</svg>
